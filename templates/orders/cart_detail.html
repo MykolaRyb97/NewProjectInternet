@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Cart</title>
+</head>
+<body>
+    <h1>Cart</h1>
+
+    <a href="{% url 'products:product_list' %}">Continue shopping</a>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% if cart|length > 0 %}
+        {% for item in cart %}
+            <article>
+                <h2>{{ item.product.name }}</h2>
+                <p>Price: {{ item.price }}</p>
+                <p>Total: {{ item.total_price }}</p>
+
+                <form method="post" action="{% url 'orders:cart_update' item.product.id %}">
+                    {% csrf_token %}
+                    <label for="quantity-{{ item.product.id }}">Quantity</label>
+                    <input
+                        id="quantity-{{ item.product.id }}"
+                        type="number"
+                        name="quantity"
+                        value="{{ item.quantity }}"
+                        min="1"
+                        max="{{ item.product.stock }}"
+                    >
+                    <button type="submit">Update</button>
+                </form>
+
+                <form method="post" action="{% url 'orders:cart_remove' item.product.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Remove</button>
+                </form>
+            </article>
+            <hr>
+        {% endfor %}
+
+        <h2>Total: {{ cart.get_total_price }}</h2>
+    {% else %}
+        <p>Your cart is empty.</p>
+    {% endif %}
+</body>
+</html>
