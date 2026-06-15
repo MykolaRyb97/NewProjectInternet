@@ -25,6 +25,8 @@ urlpatterns = [
     path("", ProductListView.as_view(), name="home"),
     path("products/", include("products.urls")),
     path("", include("orders.urls")),
+    path("account/", include("users.urls")),
+    path("account/", include("django.contrib.auth.urls")),
     path("admin/", admin.site.urls),
 ]
 

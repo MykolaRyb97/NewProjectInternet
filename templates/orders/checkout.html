@@ -1,10 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
 </head>
 <body>
-$END$
+    <h1>Checkout</h1>
+
+    <a href="{% url 'orders:cart_detail' %}">Back to cart</a>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <h2>Order summary</h2>
+
+    {% for item in cart %}
+        <article>
+            <p>{{ item.product.name }}</p>
+            <p>Quantity: {{ item.quantity }}</p>
+            <p>Price: {{ item.price }}</p>
+            <p>Total: {{ item.total_price }}</p>
+        </article>
+    {% endfor %}
+
+    <h2>Total: {{ cart.get_total_price }}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Create order</button>
+    </form>
 </body>
 </html>

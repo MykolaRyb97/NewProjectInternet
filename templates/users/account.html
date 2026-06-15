@@ -1,10 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Account</title>
 </head>
 <body>
-$END$
+    <h1>Account</h1>
+
+    <p>Username: {{ user.username }}</p>
+    <p>Email: {{ user.email }}</p>
+
+    <a href="{% url 'users:profile_edit' %}">Edit profile</a>
+    <a href="{% url 'password_change' %}">Change password</a>
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+    <h2>Order history</h2>
+
+    {% if orders %}
+        {% for order in orders %}
+            <article>
+                <h3>Order #{{ order.id }}</h3>
+                <p>Status: {{ order.status }}</p>
+                <p>Total: {{ order.total_price }}</p>
+                <p>Created: {{ order.created_at }}</p>
+            </article>
+            <hr>
+        {% endfor %}
+    {% else %}
+        <p>No orders yet.</p>
+    {% endif %}
 </body>
 </html>

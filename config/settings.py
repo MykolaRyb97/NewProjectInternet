@@ -122,3 +122,9 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+DEFAULT_FROM_EMAIL = "shop@example.com"
+
+LOGIN_REDIRECT_URL = "users:account"
+LOGOUT_REDIRECT_URL = "products:product_list"
+LOGIN_URL = "login"
